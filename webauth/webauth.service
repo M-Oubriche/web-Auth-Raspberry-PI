@@ -1,0 +1,13 @@
+[Unit]
+Description=Mini serveur web d'authentification Flask
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/webauth
+ExecStart=/home/pi/webauth/venv/bin/python /home/pi/webauth/app.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
